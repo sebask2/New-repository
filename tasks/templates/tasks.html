@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+  <h1 class="text-center mb-5 fw-bold text-primary">Catálogo de Productos</h1>
+
+  <div class="row justify-content-center">
+    {% for producto in productos %}
+    <div class="col-md-4 col-sm-6 mb-4">
+      <div class="card shadow-lg border-0 rounded-4 h-100">
+        
+        {% if producto.imagen %}
+        <img src="{{ producto.imagen }}" class="card-img-top rounded-top-4" alt="{{ producto.nombre }}" style="height: 220px; object-fit: cover;">
+        {% else %}
+        <img src="https://via.placeholder.com/300x200?text=Sin+Imagen" class="card-img-top rounded-top-4" alt="Sin imagen" style="height: 220px; object-fit: cover;">
+        {% endif %}
+        
+        <div class="card-body text-center">
+          <h5 class="card-title fw-semibold text-dark">{{ producto.nombre }}</h5>
+          <p class="card-text text-muted small mb-2">{{ producto.descripcion|truncatechars:80 }}</p>
+          <p class="h5 text-success fw-bold mb-3">${{ producto.precio }}</p>
+
+          <div class="d-flex justify-content-center gap-2">
+            <button class="btn btn-sm btn-outline-primary px-3">Agregar</button>
+            <button class="btn btn-sm btn-outline-secondary px-3">Editar</button>
+            <button class="btn btn-sm btn-outline-danger px-3">Eliminar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="text-center">
+      <p class="text-muted fs-5">No hay productos disponibles.</p>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
