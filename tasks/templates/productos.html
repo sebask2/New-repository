@@ -1,35 +1,117 @@
-{% extends "base.html" %}
 
-{% block content %}
-<h2>🛒 Nuestros Productos</h2>
-<p>Explora nuestro catálogo y encuentra lo que necesitas.</p>
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/styles.css' %}">
 
-<div class="productos-grid">
-    <!-- Producto 1 -->
-    <div class="producto-card">
-        <img src="https://via.placeholder.com/200" alt="Producto 1">
-        <h3>Producto 1</h3>
-        <p class="descripcion">Descripción breve del producto.</p>
-        <p class="precio">$25.00</p>
-        <button class="btn-agregar">Añadir al carrito</button>
-    </div>
+<div class="mini-carrito">
 
-    <!-- Producto 2 -->
-    <div class="producto-card">
-        <img src="https://via.placeholder.com/200" alt="Producto 2">
-        <h3>Producto 2</h3>
-        <p class="descripcion">Descripción breve del producto.</p>
-        <p class="precio">$40.00</p>
-        <button class="btn-agregar">Añadir al carrito</button>
-    </div>
+    <h3>🛒 Carrito</h3>
 
-    <!-- Producto 3 -->
-    <div class="producto-card">
-        <img src="https://via.placeholder.com/200" alt="Producto 3">
-        <h3>Producto 3</h3>
-        <p class="descripcion">Descripción breve del producto.</p>
-        <p class="precio">$15.00</p>
-        <button class="btn-agregar">Añadir al carrito</button>
-    </div>
+    {% for item in items %}
+
+        <div class="item-carrito">
+
+            <div class="info-carrito">
+                <p class="nombre-producto">
+                    {{ item.producto.nombre }}
+                </p>
+
+                <small>
+                    Cantidad: {{ item.cantidad }}
+                </small>
+            </div>
+
+            <a href="/eliminar-carrito/{{ item.producto.id }}/"
+               class="eliminar-btn">
+                ❌
+            </a>
+
+        </div>
+
+    {% empty %}
+
+        <p class="carrito-vacio">
+            Carrito vacío
+        </p>
+
+    {% endfor %}
+
+
+<div class="total-carrito">
+    Total: ${{ total }}
 </div>
-{% endblock %}
+
+<a href="/carrito/" class="btn-carrito">
+    🛒 Ver carrito
+</a>
+
+
+</div>
+
+
+
+<!-- NAVBAR -->
+<div class="navbar">
+
+    <div>
+        <h1 class="logo">🎁 regalos y dulces</h1>
+
+        <p class="subtitulo">
+            Peluches • Dulces • Babuchas
+        </p>
+    </div>
+
+    <a href="/" class="btn-inicio">
+        🏠 Inicio
+    </a>
+
+</div>
+
+
+    <!-- BUSCADOR -->
+    <form method="GET" class="buscador">
+
+        <input type="text"
+               name="q"
+               placeholder="Buscar regalos..."
+               value="{{ request.GET.q }}">
+
+        <button type="submit">
+            Buscar
+        </button>
+
+    </form>
+
+</div>
+
+<!-- GRID -->
+<div class="productos-grid">
+
+{% for producto in productos %}
+
+    <div class="producto-card">
+
+        {% if producto.imagen %}
+            <img src="{{ producto.imagen.url }}" class="producto-img">
+        {% endif %}
+
+        <h3>{{ producto.nombre }}</h3>
+
+        <p>{{ producto.descripcion }}</p>
+
+        <p class="precio">
+            ${{ producto.precio }}
+        </p>
+
+        <a href="/agregar-carrito/{{ producto.id }}/">
+            <button>🛒 Agregar al carrito</button>
+        </a>
+
+    </div>
+
+{% empty %}
+
+    <p>No hay productos</p>
+
+{% endfor %}
+
+</div>

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'css/auth.css' %}">
+
+<div class="auth-container">
+    <div class="auth-card">
+
+        <h1>💳 Checkout</h1>
+
+        <p class="subtitulo">
+            Aquí podrás realizar el pago de tu pedido.
+        </p>
+
+        <h2>Total a pagar: ${{ total }}</h2>
+
+        <a href="{% url 'pagar' %}">
+            <button>
+                Pagar Ahora
+            </button>
+        </a>
+
+    </div>
+</div>
+
+{% endblock %}

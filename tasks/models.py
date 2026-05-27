@@ -1,21 +1,23 @@
 from django.db import models
 
-
-class Persona(models.Model):
-    nombre = models.CharField(max_length=100)
-    edad = models.PositiveIntegerField()  # Solo números positivos
-    correo = models.EmailField(unique=True)
-
-    def __str__(self):
-        return f"{self.nombre} ({self.correo})"
-
-
 class Product(models.Model):
     nombre = models.CharField(max_length=100)
     descripcion = models.TextField(blank=True)
     precio = models.DecimalField(max_digits=8, decimal_places=2)
-    imagen = models.URLField(blank=True)  # URL de imagen del producto
+    imagen = models.ImageField(upload_to='productos/', blank=True)  # Ruta de imagen del producto
     stock = models.PositiveIntegerField(default=0)
 
     def __str__(self):
         return self.nombre
+    
+
+    from django.db import models
+from django.contrib.auth.models import User
+
+class CartItem(models.Model):
+    usuario = models.ForeignKey(User, on_delete=models.CASCADE)
+    producto = models.ForeignKey('Product', on_delete=models.CASCADE)
+    cantidad = models.PositiveIntegerField(default=1)
+
+    def subtotal(self):
+        return self.cantidad * self.producto.precio

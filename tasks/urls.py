@@ -1,9 +1,12 @@
+from django.contrib import admin
 from django.urls import path
-from . import views_api
+from tasks.views_api import productos   # 👈 CORRECTO
+
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
-    path('', views_api.lista_personas, name='lista_personas'),
-    path('nuevo/', views_api.crear_persona, name='crear_persona'),
-    path('editar/<int:pk>/', views_api.editar_persona, name='editar_persona'),
-    path('eliminar/<int:pk>/', views_api.eliminar_persona, name='eliminar_persona'),
+    path('admin/', admin.site.urls),
+    path('productos/', productos, name='productos'),
 ]
+

@@ -1,0 +1,69 @@
+{% load static %}
+
+<link rel="stylesheet" href="{% static 'css/carrito.css' %}">
+
+<div class="carrito-container">
+
+    <div class="carrito-header">
+        <h1>🛒 Mi Carrito</h1>
+        <p>Revisa tus productos antes de finalizar la compra</p>
+    </div>
+
+    {% for item in items %}
+
+    <div class="carrito-item">
+
+        {% if item.producto.imagen %}
+            <img src="{{ item.producto.imagen.url }}"
+                 class="carrito-img">
+        {% endif %}
+
+        <div class="carrito-info">
+
+            <h2>{{ item.producto.nombre }}</h2>
+
+            <p>Cantidad: {{ item.cantidad }}</p>
+
+            <div class="subtotal">
+                ${{ item.subtotal }}
+            </div>
+
+        </div>
+
+    </div>
+
+    {% empty %}
+
+    <div class="carrito-vacio">
+
+        <h2>🛒 Tu carrito está vacío</h2>
+
+        <p>Agrega productos para comenzar</p>
+
+    </div>
+
+    {% endfor %}
+
+    <div class="total-box">
+
+        <h2>Total: ${{ total }}</h2>
+
+        <a href="/productos/">
+            <button class="btn-volver">
+                ⬅ Volver
+            </button>
+        </a>
+
+       <a href="{% url 'checkout' %}">
+    <button class="btn-comprar">
+        Finalizar Compra
+    </button>
+      </a>
+        
+        <a href="/" class="btn-inicio">
+        🏠 Volver al Inicio
+        </a>
+
+    </div>
+
+</div>

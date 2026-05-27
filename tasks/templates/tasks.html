@@ -2,7 +2,18 @@
 
 {% block content %}
 <div class="container mt-5">
-  <h1 class="text-center mb-5 fw-bold text-primary">Catálogo de Productos</h1>
+  <h1 class="text-center mb-4 fw-bold text-primary">Catálogo de Productos</h1>
+
+  <!-- 🔍 BUSCADOR -->
+  <form method="GET" class="mb-5 text-center">
+    <input 
+      type="text" 
+      name="q" 
+      class="form-control w-50 mx-auto shadow-sm"
+      placeholder="🔍 Buscar producto..."
+      value="{{ request.GET.q }}"
+    >
+  </form>
 
   <div class="row justify-content-center">
     {% for producto in productos %}
@@ -10,9 +21,9 @@
       <div class="card shadow-lg border-0 rounded-4 h-100">
         
         {% if producto.imagen %}
-        <img src="{{ producto.imagen }}" class="card-img-top rounded-top-4" alt="{{ producto.nombre }}" style="height: 220px; object-fit: cover;">
+        <img src="{{ producto.imagen }}" class="card-img-top rounded-top-4" style="height: 220px; object-fit: cover;">
         {% else %}
-        <img src="https://via.placeholder.com/300x200?text=Sin+Imagen" class="card-img-top rounded-top-4" alt="Sin imagen" style="height: 220px; object-fit: cover;">
+        <img src="https://via.placeholder.com/300x200?text=Sin+Imagen" class="card-img-top rounded-top-4">
         {% endif %}
         
         <div class="card-body text-center">
@@ -26,6 +37,7 @@
             <button class="btn btn-sm btn-outline-danger px-3">Eliminar</button>
           </div>
         </div>
+
       </div>
     </div>
     {% empty %}

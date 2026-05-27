@@ -21,7 +21,7 @@ def signup(request):
                 user.save()
                 login(request,user)
     
-                return redirect(tasks)    
+                return redirect('productos')   
             except:
                 return render(request, 'signup.html', {
                 'form': UserCreationForm,
@@ -34,8 +34,11 @@ def signup(request):
 
 
 def tasks(request):
-    return render(request,"tasks.html")
-         
+    productos = Product.objects.all()
+    return render(request,"productos.html", {
+        "productos": productos
+    })
+
 def signout(request):
     logout(request)
     return redirect("home")   
@@ -60,7 +63,7 @@ def signin(request):
       
       else:
             login(request, user)
-            return redirect('tasks')
+            return redirect('productos')
 
 
 
