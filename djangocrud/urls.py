@@ -9,6 +9,8 @@ from tasks import views_api
 from tasks import views
 
 
+
+
 urlpatterns = [
     path('admin/', admin.site.urls),
 
@@ -33,6 +35,9 @@ urlpatterns = [
 
     #pagar
     path("pagar/", views_api.pagar, name="pagar"),
+
+    
+    
 ]
 
 if settings.DEBUG:

@@ -9,7 +9,8 @@ from .models import Product
 from django.conf import settings
 import mercadopago
 
-sdk = mercadopago.SDK(settings.MERCADOPAGO_ACCESS_TOKEN)
+
+
 
 def home(request):
     return HttpResponse("Inicio")
@@ -137,16 +138,10 @@ def checkout(request):
     })
 
 
-# 💳 FUNCIÓN DE PAGO CON MERCADO PAGO
-def pagar(request):
-    import mercadopago
-    from django.conf import settings
-    from django.shortcuts import redirect
-    from django.http import HttpResponse
 
+def pagar(request):
     carrito = request.session.get('carrito', {})
 
-    # Validar que el carrito no esté vacío
     if not carrito:
         return HttpResponse("El carrito está vacío.")
 
@@ -165,29 +160,24 @@ def pagar(request):
             "unit_price": float(p.precio)
         })
 
-    # Inicializar SDK
     sdk = mercadopago.SDK(settings.MERCADOPAGO_ACCESS_TOKEN)
 
-    # Datos de la preferencia
     preference_data = {
         "items": items_mp,
         "back_urls": {
             "success": "http://localhost:8000/productos/",
             "failure": "http://localhost:8000/checkout/",
             "pending": "http://localhost:8000/checkout/"
-        },
-        "auto_return": "approved"
+        }
     }
 
-    # Crear preferencia
     response = sdk.preference().create(preference_data)
 
-    # Respuesta de Mercado Pago
-    data = response.get("response", {})
+    preference = response.get("response", {})
 
-    # Si no existe init_point, mostrar el error exacto
-    if "init_point" not in data:
-        return HttpResponse(f"Error de Mercado Pago:<br><pre>{data}</pre>")
+    init_point = preference.get("init_point")
 
-    # Redirigir al checkout de Mercado Pago
-    return redirect(data["init_point"])
+    if not init_point:
+        return HttpResponse(f"Error Mercado Pago: {preference}")
+
+    return redirect(init_point)

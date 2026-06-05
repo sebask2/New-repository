@@ -25,7 +25,11 @@ SECRET_KEY = 'django-insecure-j9qh2zi2^1-do1z)6cdmf)=6%nw6af3wn*po#zi)o^!hg+fd1w
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    "127.0.0.1",
+    "localhost",
+    "ambition-good-keg.ngrok-free.dev",
+]
 
 
 # Application definition
@@ -142,4 +146,9 @@ STATICFILES_DIRS = [
 # =========================
 # MERCADO PAGO
 # =========================
-MERCADOPAGO_ACCESS_TOKEN = "TEST-APP_USR-7683238136883777-051314-8d4fe9493cc4cd6d58bbdcbb8f0ed007-3400539514"
+# Mercado Pago (SANDBOX primero)
+MERCADOPAGO_ACCESS_TOKEN = "APP_USR-7683238136883777-051314-8d4fe9493cc4cd6d58bbdcbb8f0ed007-3400539514"
+
+CSRF_TRUSTED_ORIGINS = [
+    "https://*.ngrok-free.dev"
+]
