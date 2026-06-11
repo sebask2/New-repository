@@ -8,7 +8,9 @@ from django.contrib.auth.decorators import login_required
 from .models import Product
 from django.conf import settings
 import mercadopago
-
+from django.http import JsonResponse
+from django.views.decorators.csrf import csrf_exempt
+from .models import Pedido
 
 
 
@@ -149,9 +151,12 @@ def pagar(request):
     productos = Product.objects.filter(id__in=ids)
 
     items_mp = []
+    total = 0   # 🔥 IMPORTANTE
 
     for p in productos:
         cantidad = carrito[str(p.id)]
+        subtotal = p.precio * cantidad
+        total += subtotal   # 🔥 sumar total
 
         items_mp.append({
             "title": p.nombre,
@@ -159,6 +164,14 @@ def pagar(request):
             "currency_id": "COP",
             "unit_price": float(p.precio)
         })
+
+    # 🔥 AQUÍ VA EL PEDIDO (ESTE ES EL LUGAR CORRECTO)
+    pedido = Pedido.objects.create(
+        usuario=request.user,
+        total=total,
+        payment_id="pendiente",
+        estado="Pendiente"
+    )
 
     sdk = mercadopago.SDK(settings.MERCADOPAGO_ACCESS_TOKEN)
 
@@ -168,16 +181,44 @@ def pagar(request):
             "success": "http://localhost:8000/productos/",
             "failure": "http://localhost:8000/checkout/",
             "pending": "http://localhost:8000/checkout/"
-        }
+        },
+        "notification_url": "https://ambition-good-keg.ngrok-free.dev/webhook/"
     }
 
     response = sdk.preference().create(preference_data)
+    print("RESPUESTA MERCADOPAGO:", response)
+    print("PREFERENCE ID:", response.get("response", {}).get("id"))
 
     preference = response.get("response", {})
-
     init_point = preference.get("init_point")
 
     if not init_point:
         return HttpResponse(f"Error Mercado Pago: {preference}")
 
     return redirect(init_point)
+
+
+
+@csrf_exempt
+def webhook(request):
+    print("=== NOTIFICACIÓN MERCADO PAGO ===")
+    print("Método:", request.method)
+    print("GET:", request.GET)
+    print("BODY:", request.body)
+
+    from .models import Pedido
+
+    pago_id = request.GET.get("data.id") or request.GET.get("id")
+
+    if not pago_id:
+        return JsonResponse({"status": "no payment"})
+
+    # 🔥 BUSCAR PEDIDO EXISTENTE
+    pedido = Pedido.objects.filter(payment_id="pendiente").first()
+
+    if pedido:
+        pedido.payment_id = pago_id
+        pedido.estado = "Pagado"
+        pedido.save()
+
+    return JsonResponse({"status": "ok"})

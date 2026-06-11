@@ -195,3 +195,44 @@ body{
     padding:20px;
     padding-right:340px;
 }
+
+/* HOME */
+
+.home-titulo{
+    text-align:center;
+    font-size:36px;
+    color:#222;
+    margin-bottom:30px;
+}
+
+.home-info{
+    margin-top:60px;
+    text-align:center;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+}
+
+.home-info h2{
+    color:#ec4899;
+    margin-bottom:15px;
+}
+
+.home-info p{
+    max-width:700px;
+    margin:auto;
+    color:#666;
+    line-height:1.8;
+    font-size:18px;
+}
+
+.home-titulo::after{
+    content:"";
+    display:block;
+    width:100px;
+    height:4px;
+    background:#ec4899;
+    margin:15px auto;
+    border-radius:10px;
+}

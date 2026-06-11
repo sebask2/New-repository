@@ -36,6 +36,12 @@ urlpatterns = [
     #pagar
     path("pagar/", views_api.pagar, name="pagar"),
 
+    # webhook Mercado Pago
+
+    path("webhook/", views_api.webhook, name="webhook"),
+   
+   
+
     
     
 ]
